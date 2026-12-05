@@ -1,5 +1,4 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-<<<<<<< HEAD
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 
@@ -13,7 +12,7 @@
 
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-		<java.version>1.7</java.version>
+		<java.version>27</java.version>
 	</properties>
    <dependencyManagement>
      <dependencies>
@@ -21,28 +20,10 @@
      </dependencies>
    
    </dependencyManagement>
-=======
-  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-  <modelVersion>4.0.0</modelVersion>
-
-  <groupId>home</groupId>
-  <artifactId>liquibasetest</artifactId>
-  <version>0.0.1-SNAPSHOT</version>
-  <packaging>jar</packaging>
-
-  <name>liquibasetest</name>
-  <url>http://maven.apache.org</url>
-
-  <properties>
-    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-  </properties>
-
->>>>>>> master
 
 	<build>
 		<plugins>
 			<plugin>
-<<<<<<< HEAD
 				<groupId>external.atlassian.jgitflow</groupId>
 				<artifactId>jgitflow-maven-plugin</artifactId>
 				<version>1.0-m4.3</version>
@@ -59,11 +40,9 @@
 				</configuration>
 			</plugin>
 			<plugin>
-=======
->>>>>>> master
 				<groupId>org.liquibase</groupId>
 				<artifactId>liquibase-maven-plugin</artifactId>
-				<version>3.3.0</version>
+				<version>4.33.0</version>
 				<configuration>
 					<changeLogFile>src/main/resources/db-master-data.xml</changeLogFile>
 					<driver>org.postgresql.Driver</driver>
@@ -75,11 +54,10 @@
 					<dependency>
 						<groupId>org.postgresql</groupId>
 						<artifactId>postgresql</artifactId>
-						<version>9.3-1100-jdbc41</version>
+						<version>42.7.8</version>
 					</dependency>
 				</dependencies>
 				<executions>
-<<<<<<< HEAD
 					<execution>
 						<phase>process-resources</phase>
 						<goals>
@@ -91,10 +69,9 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-compiler-plugin</artifactId>
-				<version>2.5.1</version>
+				<version>3.14.1</version>
 				<configuration>
-					<source>${java.version}</source>
-					<target>${java.version}</target>
+					<release>${java.version}</release>
 				</configuration>
 			</plugin>
 		</plugins>
@@ -104,16 +81,4 @@
 		<connection>scm:git:git@github.com:rray2008/liquibasetest.git</connection>
 		<url>scm:git:git@github.com:/russray2008/liquibasetest.git</url>
 	</scm>
-=======
-				    <execution>
-				        <phase>process-resources</phase>
-				        <goals>
-				            <goal>update</goal>
-				        </goals>
-				    </execution>
-				</executions>
-			</plugin>
-		</plugins>
-	</build>
->>>>>>> master
 </project>
