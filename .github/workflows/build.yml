@@ -1,0 +1,48 @@
+name: Verify changelogs
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  liquibase:
+    name: Apply the changelogs to PostgreSQL
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '27'
+          cache: maven
+
+      - name: Start PostgreSQL (compose.yaml)
+        run: docker compose up -d --wait
+
+      - name: Validate the changelogs
+        run: ./mvnw -B liquibase:validate
+
+      - name: Apply them
+        run: ./mvnw -B liquibase:update
+
+      # Most changesets are runAlways, so a second run must also succeed and leave the same data
+      - name: Apply them again
+        run: ./mvnw -B liquibase:update
+
+      - name: Check the result
+        run: |
+          contacts=$(docker compose exec -T db psql -U liquibase -d liquibasedb -tAc "select count(*) from contact")
+          changesets=$(docker compose exec -T db psql -U liquibase -d liquibasedb -tAc "select count(*) from databasechangelog")
+          echo "contacts: $contacts, changesets recorded: $changesets"
+          test "$contacts" = 5 && test "$changesets" = 8
+
+      - name: Stop PostgreSQL
+        if: always()
+        run: docker compose down -v
