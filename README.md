@@ -11,10 +11,18 @@ Requires Java 27, Maven and Docker.
 
 ```
 docker compose up -d        # PostgreSQL 17 (container liquibasetest, port 5432)
-mvn liquibase:update        # apply the changelogs
-mvn liquibase:status        # runAlways changesets are always listed as pending
+./mvnw liquibase:update        # apply the changelogs
+./mvnw liquibase:status        # runAlways changesets are always listed as pending
 ```
 
-Built with the Liquibase Maven plugin 4.33 and the PostgreSQL JDBC driver 42.7.
+Built with the Liquibase Maven plugin 4.33 (staying on 4.x, which is Apache-licensed) and the PostgreSQL JDBC driver 42.7.15.
+
+## Checks
+
+There is no Java code, so there are no unit tests or code coverage. Instead, GitHub Actions starts PostgreSQL from `compose.yaml` on every push and pull request, then:
+
+1. validates the changelogs
+2. applies them twice, since most changesets run on every update
+3. checks that 5 contacts were loaded and 8 changesets recorded
 
 > The database credentials in `pom.xml` and `compose.yaml` are for the local Docker database only.
